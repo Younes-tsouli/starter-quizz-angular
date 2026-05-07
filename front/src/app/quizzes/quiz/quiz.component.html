@@ -1,0 +1,12 @@
+<div class="card" *ngIf="quiz">
+    <h2 [ngSwitch]="quiz.theme">
+        <i *ngSwitchCase="'actor'" class="fa-solid fa-masks-theater"></i>
+        <i *ngSwitchCase="'sports'" class="fa-solid fa-dumbbell"></i>
+        <i *ngSwitchCase="'cuisine'" class="fa-solid fa-spoon"></i>
+        <i *ngSwitchDefault class="fa-solid fa-question"></i> 
+        {{quiz.name}}
+    </h2>
+    <p>Theme: {{quiz.theme}}</p>
+    <p>Questions: {{quiz.questions.length}}</p>
+    <button class="button-card" (click)="selectQuiz()">Select</button>
+</div>

@@ -1,0 +1,22 @@
+<div class="card">
+  <h2>Create a new Quiz</h2>
+  <form class="quiz-form" [formGroup]="quizForm">
+    <label for="name">
+      Title 
+      <input class="input-custom" type="text" id="name" [formControlName]="'name'">
+    </label><br>
+    <label for="theme">
+      Theme 
+      <input class="input-custom" type="text" id="theme" [formControlName]="'theme'">
+    </label><br>
+    <label for="questions">
+      Questions 
+      <input class="input-custom" type="text" id="questions" [formControlName]="'questions'">
+    </label>
+    <br>
+    <button type="submit" class="button-card" (click)="addQuiz()">Create</button>
+    <button class="button-card" (click)="patchQuiz()">Patch default data</button>
+  </form>
+</div>
+<!-- Uncomment below to see your form structure and how it changes-->
+<br><br>{{quizForm.getRawValue() | json}} 
