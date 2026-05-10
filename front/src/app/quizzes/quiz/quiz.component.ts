@@ -1,13 +1,12 @@
-import { Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { Quiz } from '../../../models/quiz.model';
 
 @Component({
   selector: 'app-quiz',
   templateUrl: './quiz.component.html',
-  styleUrls: ['./quiz.component.scss']
+  styleUrls: ['./quiz.component.scss'],
 })
 export class QuizComponent implements OnInit {
-
   /**
    * Input here could be undefined, if the parent component doesn't give any quiz.
    * If you remove `undefined`, you will have an error saying:
@@ -18,15 +17,17 @@ export class QuizComponent implements OnInit {
   quiz: Quiz | undefined;
 
   @Output()
-  quizSelected: EventEmitter<boolean> = new EventEmitter<boolean>();
+  quizDeletion: EventEmitter<Quiz> = new EventEmitter<Quiz>();
 
-  constructor() {
-  }
+  constructor() {}
 
   ngOnInit() {
+    if (this.quiz) {
+      console.log(`le id est = ${this.quiz.id}`)
+    }
   }
 
-  selectQuiz() {
-    this.quizSelected.emit(true);
+  deleteQuiz() {
+    if (this.quiz) this.quizDeletion.emit(this.quiz);
   }
 }

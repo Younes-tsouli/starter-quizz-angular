@@ -1,0 +1,26 @@
+<!-- N'oublie pas d'entourer le tout par un formGroup -->
+<form [formGroup]="questionForm">
+  <label>
+    Question Label:
+    <input type="text" formControlName="label">
+  </label>
+
+  <button type="button" class="button-card" (click)="addAnswer()">Add an answer</button>
+
+  <div class="answer" formArrayName="answers">
+    <!-- On boucle sur answers.controls grâce au getter -->
+    <div *ngFor="let address of answers.controls; let i = index">
+      <!-- On lie chaque groupe à son index -->
+      <div [formGroupName]="i" class="answer-form">
+        <label>
+          Answer {{ i + 1 }}:
+          <input type="text" formControlName="value">
+        </label>
+        <label>
+          Correct?
+          <input type="checkbox" formControlName="isCorrect">
+        </label>
+      </div>
+    </div>
+  </div>
+</form>

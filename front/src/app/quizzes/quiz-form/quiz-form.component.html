@@ -7,11 +7,17 @@
     </label><br>
     <label for="theme">
       Theme 
-      <input class="input-custom" type="text" id="theme" [formControlName]="'theme'">
+      <select name="themes" id="themes" [formControlName]="'theme'">
+        <option *ngFor="let theme of themesList" [value]="theme" >{{theme}}</option>
+      </select>
     </label><br>
     <label for="questions">
       Questions 
       <input class="input-custom" type="text" id="questions" [formControlName]="'questions'">
+    </label><br>
+    <label for="date">
+      Date
+      <input type="text" id="date" [formControlName]="'creationDate'" readonly>
     </label>
     <br>
     <button type="submit" class="button-card" (click)="addQuiz()">Create</button>
